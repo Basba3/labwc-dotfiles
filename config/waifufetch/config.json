@@ -1,0 +1,14 @@
+{
+  "logo": { "padding": { "top": 0 } },
+  "display": { "separator": "  " },
+  "privacy": { "publicIp": false },
+  "modules": [
+    { "type": "os", "key": "os    ", "keyColor": "bold 33" },
+    { "type": "kernel", "key": "kernel", "keyColor": "bold 34" },
+    { "type": "wm", "key": "wm    ", "keyColor": "bold 35" },
+    { "type": "shell", "key": "shell ", "keyColor": "bold 36" },
+    { "type": "cpu", "key": "cpu   ", "keyColor": "bold 31" },
+    { "type": "memory", "key": "ram   ", "keyColor": "bold 32" },
+    { "type": "uptime", "key": "uptime", "keyColor": "37" }
+  ]
+}

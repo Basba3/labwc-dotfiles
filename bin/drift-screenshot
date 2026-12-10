@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+
+# Папка для сохранения скриншотов
+if [ -d "$HOME/Pictures/Screenshots" ]; then
+    DIR="$HOME/Pictures/Screenshots"
+elif [ -d "$HOME/Изображения/Screenshots" ]; then
+    DIR="$HOME/Изображения/Screenshots"
+else
+    DIR="$(xdg-user-dir PICTURES 2>/dev/null || echo "$HOME/Pictures")/Screenshots"
+fi
+mkdir -p "$DIR"
+
+file="$DIR/$(date +%Y-%m-%d-%H%M%S).png"
+
+copy_to_clipboards() {
+    local img="$1"
+    local disp="${DISPLAY:-:0}"
+    # Wayland clipboard
+    if command -v wl-copy >/dev/null 2>&1; then
+        wl-copy --type image/png < "$img"
+    fi
+    # X11 / XWayland clipboard
+    if command -v xclip >/dev/null 2>&1; then
+        DISPLAY="$disp" xclip -selection clipboard -t image/png -i "$img" >/dev/null 2>&1 &
+    fi
+}
+
+play_sound() {
+    if command -v canberra-gtk-play >/dev/null 2>&1; then
+        canberra-gtk-play -i screen-capture &
+    elif command -v paplay >/dev/null 2>&1 && [ -f /usr/share/sounds/freedesktop/stereo/screen-capture.oga ]; then
+        paplay /usr/share/sounds/freedesktop/stereo/screen-capture.oga &
+    fi
+}
+
+notify_user() {
+    local title="$1"
+    if command -v notify-send >/dev/null 2>&1; then
+        notify-send -i "$file" -a "Скриншот" "$title" "Сохранён в $file\nСкопирован в буфер обмена"
+    fi
+}
+
+case "$1" in
+    area|region)
+        geom=$(slurp -d 2>/dev/null)
+        if [ -n "$geom" ]; then
+            grim -g "$geom" "$file"
+            copy_to_clipboards "$file"
+            play_sound
+            notify_user "Скриншот области"
+        fi
+        ;;
+    edit)
+        geom=$(slurp -d 2>/dev/null)
+        if [ -n "$geom" ]; then
+            if command -v swappy >/dev/null 2>&1; then
+                grim -g "$geom" - | swappy -f -
+            elif command -v satty >/dev/null 2>&1; then
+                grim -g "$geom" - | satty --filename - --output-filename "$file"
+            else
+                grim -g "$geom" "$file"
+                copy_to_clipboards "$file"
+                play_sound
+                notify_user "Скриншот области"
+            fi
+        fi
+        ;;
+    window)
+        geom=$(slurp -d 2>/dev/null)
+        if [ -n "$geom" ]; then
+            grim -g "$geom" "$file"
+            copy_to_clipboards "$file"
+            play_sound
+            notify_user "Скриншот окна"
+        fi
+        ;;
+    full|*)
+        grim "$file"
+        copy_to_clipboards "$file"
+        play_sound
+        notify_user "Скриншот экрана"
+        ;;
+esac

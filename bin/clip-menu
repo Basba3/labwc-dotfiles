@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+MENU_CMD=""
+if command -v fuzzel >/dev/null 2>&1; then
+    MENU_CMD="fuzzel --dmenu --prompt 'Буфер: '"
+elif command -v rofi >/dev/null 2>&1; then
+    MENU_CMD="rofi -dmenu -p 'Буфер'"
+elif command -v wmenu >/dev/null 2>&1; then
+    MENU_CMD="wmenu -p 'Буфер:'"
+fi
+
+[ -z "$MENU_CMD" ] && exit 1
+
+sel=$(cliphist list | eval "$MENU_CMD")
+
+if [ -n "$sel" ]; then
+    echo "$sel" | cliphist decode | wl-copy
+    if echo "$sel" | grep -q '\[\[ binary data'; then
+        if [ -n "$DISPLAY" ] && command -v xclip >/dev/null 2>&1; then
+            echo "$sel" | cliphist decode | xclip -selection clipboard -t image/png -i >/dev/null 2>&1 &
+        fi
+    fi
+fi

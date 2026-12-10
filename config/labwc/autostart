@@ -1,0 +1,12 @@
+# Статичные обои (ночная посадка, 1920x1080, 0 нагрузки на FPS)
+swaybg -i "$HOME/Изображения/Wallpapers/ddg_1777658321966109135.jpg" -m fill >/dev/null 2>&1 &
+
+# История буфера обмена
+wl-paste --type text --watch cliphist store >/dev/null 2>&1 &
+wl-paste --type image --watch cliphist store >/dev/null 2>&1 &
+
+# Лёгкие уведомления
+swaync >/dev/null 2>&1 &
+
+# Wayscriber в фоновом режиме (хоткей Win+R)
+wayscriber --daemon >/dev/null 2>&1 &

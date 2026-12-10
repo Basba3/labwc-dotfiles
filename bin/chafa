@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+for arg in "$@"; do
+  case "$arg" in
+    --probe|--probe=*) exec /usr/bin/chafa "$@" ;;
+  esac
+done
+exec /usr/bin/chafa --probe=off "$@"

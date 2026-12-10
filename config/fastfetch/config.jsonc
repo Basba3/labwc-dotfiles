@@ -1,0 +1,106 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "logo": {
+    "padding": {
+      "top": 1,
+      "left": 1,
+      "right": 3
+    }
+  },
+  "display": {
+    "disableLinewrap": true,
+    "separator": "  ",
+    "color": {
+      "separator": "#434159"
+    }
+  },
+  "modules": [
+    {
+      "type": "title",
+      "format": "╭─  {1}@{2}",
+      "color": {
+        "user": "#fdd982",
+        "at": "#735b63",
+        "host": "#c17d5b"
+      }
+    },
+    {
+      "type": "os",
+      "key": "│ 󰣇 os ",
+      "format": "{name}",
+      "keyColor": "#c17d5b"
+    },
+    {
+      "type": "kernel",
+      "key": "│  kr ",
+      "format": "{release}",
+      "keyColor": "#6d82b5"
+    },
+    {
+      "type": "wm",
+      "key": "│  wm ",
+      "format": "{pretty-name}",
+      "keyColor": "#8d7298"
+    },
+    {
+      "type": "terminal",
+      "key": "│  trm",
+      "format": "{pretty-name}",
+      "keyColor": "#7aa2f7"
+    },
+    {
+      "type": "shell",
+      "key": "│  sh ",
+      "format": "{pretty-name} {version}",
+      "keyColor": "#6c91a8"
+    },
+    {
+      "type": "packages",
+      "key": "│ 󰏖 pkg",
+      "keyColor": "#9ece6a"
+    },
+    {
+      "type": "display",
+      "key": "│ 󰍹 res",
+      "format": "{width}x{height}@{refresh-rate}Hz",
+      "keyColor": "#bb9af7"
+    },
+    {
+      "type": "cpu",
+      "key": "│  cpu",
+      "format": "{name} ({cores-logical})",
+      "keyColor": "#e6b468"
+    },
+    {
+      "type": "gpu",
+      "key": "│ 󰢮 gpu",
+      "hideType": "integrated",
+      "format": "{name}",
+      "keyColor": "#c17d5b"
+    },
+    {
+      "type": "memory",
+      "key": "│ 󰘚 ram",
+      "format": "{used} / {total}",
+      "keyColor": "#6b8e88"
+    },
+    {
+      "type": "disk",
+      "key": "│ 󰋊 dsk",
+      "folders": "/",
+      "format": "{size-used} / {size-total} ({size-percentage})",
+      "keyColor": "#e0af68"
+    },
+    {
+      "type": "uptime",
+      "key": "│ 󰔟 up ",
+      "keyColor": "#8ea3d4"
+    },
+    {
+      "type": "colors",
+      "key": "╰─  ",
+      "keyColor": "#735b63",
+      "symbol": "circle"
+    }
+  ]
+}

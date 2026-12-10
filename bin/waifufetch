@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# При запуске без сетевых/API-флагов используем мгновенный waifu-fastfetch (~25мс)
+if [[ $# -eq 0 || ( $# -eq 1 && "$1" == "--noLink" ) ]]; then
+    exec "$HOME/.local/bin/waifu-fastfetch"
+fi
+exec /usr/bin/waifufetch "$@"

@@ -1,0 +1,19 @@
+# Transparent Liquid Glass monochrome spectrum config for cli-visualizer (vis)
+visualizer.fps=30
+audio.sources=pulse
+visualizers=spectrum
+audio.stereo.enabled=false
+
+visualizer.spectrum.character=█
+visualizer.spectrum.bar.width=2
+visualizer.spectrum.bar.spacing=1
+visualizer.spectrum.smoothing.mode=monstercat
+visualizer.spectrum.falloff.mode=fill
+visualizer.spectrum.falloff.weight=0.92
+visualizer.spectrum.top.margin=0.05
+visualizer.spectrum.bottom.margin=0.02
+visualizer.spectrum.left.margin=0.02
+visualizer.spectrum.right.margin=0.02
+
+colors.override.terminal=true
+colors.scheme=glass

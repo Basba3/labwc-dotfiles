@@ -1,0 +1,98 @@
+<?xml version="1.0"?>
+<labwc_config>
+
+  <core>
+    <!-- 0 отступов, VRR и allowTearing для максимального FPS и минимального инпут-лага -->
+    <gap>0</gap>
+    <adaptiveSync>yes</adaptiveSync>
+    <allowTearing>yes</allowTearing>
+  </core>
+
+  <theme>
+    <cornerRadius>6</cornerRadius>
+    <dropShadows>no</dropShadows>
+    <font name="JetBrainsMono Nerd Font" size="10" />
+  </theme>
+
+  <!-- Плоский профиль мыши без ускорения -->
+  <libinput>
+    <device>
+      <accelProfile>flat</accelProfile>
+      <pointerSpeed>-0.2</pointerSpeed>
+    </device>
+  </libinput>
+
+  <keyboard layoutScope="global">
+    <repeatRate>50</repeatRate>
+    <repeatDelay>250</repeatDelay>
+
+    <!-- Основные хоткеи -->
+    <keybind key="W-t"><action name="Execute" command="alacritty" /></keybind>
+    <keybind key="W-Return"><action name="Execute" command="alacritty" /></keybind>
+    <keybind key="W-d"><action name="Execute" command="fuzzel" /></keybind>
+    <keybind key="W-f"><action name="ToggleFullscreen" /></keybind>
+    <keybind key="W-v"><action name="Execute" command="clip-menu" /></keybind>
+    <!-- Wayscriber: показать/скрыть оверлей аннотаций -->
+    <keybind key="W-r"><action name="Execute" command="wayscriber --daemon-toggle" /></keybind>
+
+    <!-- Управление окнами -->
+    <keybind key="W-q"><action name="Close" /></keybind>
+    <keybind key="A-F4"><action name="Close" /></keybind>
+    <keybind key="A-Tab"><action name="NextWindow" /></keybind>
+
+    <!-- Тайлинг и сворачивание -->
+    <keybind key="W-Left"><action name="SnapToEdge" direction="left" /></keybind>
+    <keybind key="W-Right"><action name="SnapToEdge" direction="right" /></keybind>
+    <keybind key="W-Up"><action name="ToggleMaximize" /></keybind>
+    <keybind key="W-Down"><action name="Iconify" /></keybind>
+
+    <!-- Медиа и громкость -->
+    <keybind key="XF86AudioPrev"><action name="Execute" command="playerctl previous" /></keybind>
+    <keybind key="XF86AudioPlay"><action name="Execute" command="playerctl play-pause" /></keybind>
+    <keybind key="W-period"><action name="Execute" command="playerctl next" /></keybind>
+    <keybind key="W-comma"><action name="Execute" command="playerctl previous" /></keybind>
+    <keybind key="W-slash"><action name="Execute" command="playerctl play-pause" /></keybind>
+
+    <keybind key="XF86AudioLowerVolume"><action name="Execute" command="wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-" /></keybind>
+    <keybind key="XF86AudioRaiseVolume"><action name="Execute" command="wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+" /></keybind>
+    <keybind key="XF86AudioMute"><action name="Execute" command="wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle" /></keybind>
+
+    <!-- Яркость -->
+    <keybind key="XF86MonBrightnessDown"><action name="Execute" command="brightnessctl set 5%-" /></keybind>
+    <keybind key="XF86MonBrightnessUp"><action name="Execute" command="brightnessctl set +5%" /></keybind>
+
+    <!-- Скриншоты -->
+    <keybind key="Print"><action name="Execute" command="drift-screenshot area" /></keybind>
+    <keybind key="S-Print"><action name="Execute" command="drift-screenshot full" /></keybind>
+    <keybind key="C-Print"><action name="Execute" command="drift-screenshot full" /></keybind>
+    <keybind key="W-Print"><action name="Execute" command="drift-screenshot full" /></keybind>
+    <keybind key="W-S-s"><action name="Execute" command="drift-screenshot area" /></keybind>
+    <keybind key="A-Print"><action name="Execute" command="drift-screenshot edit" /></keybind>
+
+    <!-- Выход из labwc -->
+    <keybind key="W-Escape"><action name="Exit" /></keybind>
+  </keyboard>
+
+  <mouse>
+    <default />
+    <mousebind button="Right" action="Press">
+      <action name="ShowMenu" menu="root-menu" />
+    </mousebind>
+  </mouse>
+
+  <menu id="root-menu">
+    <item label="Терминал (Win+T)"><action name="Execute" command="alacritty" /></item>
+    <item label="Приложения (Win+D)"><action name="Execute" command="fuzzel" /></item>
+    <item label="Wayscriber (Win+R)"><action name="Execute" command="wayscriber --daemon-toggle" /></item>
+    <item label="Перезагрузить конфиг"><action name="Reconfigure" /></item>
+    <item label="Выход"><action name="Exit" /></item>
+  </menu>
+
+  <windowRules>
+    <!-- Эмуляторы и игры: без рамок для максимального FPS -->
+    <windowRule identifier="Ryujinx" serverDecoration="no" />
+    <windowRule identifier="citron" serverDecoration="no" />
+    <windowRule identifier="lichii" serverDecoration="no" />
+  </windowRules>
+
+</labwc_config>

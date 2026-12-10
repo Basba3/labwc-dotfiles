@@ -1,0 +1,7 @@
+# Раскладка us/ru, переключение по Win+Space
+XKB_DEFAULT_LAYOUT=us,ru
+XKB_DEFAULT_OPTIONS=grp:win_space_toggle
+
+# Тёмная тема для всех приложений (GTK / Qt)
+GTK_THEME=adw-gtk3-dark
+QT_QPA_PLATFORMTHEME=qt6ct
